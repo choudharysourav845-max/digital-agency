@@ -1,0 +1,603 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
+
+/* Main Section */
+
+.network-creators {
+    position: relative;
+    width: 100%;
+    min-height: 780px;
+    padding: 45px 0 40px;
+    background: #fff1e5;
+    overflow: hidden;
+    font-family: "Lato", sans-serif;
+    box-sizing: border-box;
+}
+
+.network-creators * {
+    box-sizing: border-box;
+}
+
+/* Container */
+.network-container {
+    width: 100%;
+    max-width: 1420px;
+    margin: 0 auto;
+}
+
+/* Heading */
+
+.network-heading {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 30px;
+}
+
+.network-heading h2 {
+    margin: 0;
+    color: #0039ff;
+    font-size: clamp(30px, 2.45vw, 46px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 0.2px;
+}
+
+/* Right Content */
+
+.network-heading-content {
+    width: 100%;
+}
+
+.network-heading-content p {
+    margin: 0 0 10px;
+    color: #333333;
+    font-size: clamp(17px, 1.35vw, 25px);
+    font-weight: 400;
+    line-height: 1.75;
+}
+
+/* Interested Button */
+
+.network-interest-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 28px;
+    background: #ceff00;
+    color: #111111;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.network-interest-btn svg {
+    font-size: 15px;
+    transition: transform 0.3s ease;
+}
+
+.network-interest-btn:hover {
+    background: #0039ff;
+    color: #ffffff;
+}
+
+.network-interest-btn:hover svg {
+    transform: translateX(4px);
+}
+
+/* Earth Wrapper */
+
+.network-earth-wrapper {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+}
+
+/* Earth Image */
+
+.network-earth {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-origin: 50% 50%;
+    will-change: transform;
+    backface-visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Left Earth */
+
+.earth-left {
+    top: 27%;
+    left: -195px;
+}
+
+/* Right Earth */
+
+.earth-right {
+    top: 46%;
+    right: -215px;
+}
+
+/* Main Animation Area */
+
+.network-visual {
+    position: relative;
+    width: 100%;
+    height: 540px;
+    margin-top: 20px;
+}
+
+/* Flags Container */
+
+.network-flags {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Flag Circle */
+
+.network-flag {
+    position: absolute;
+    width: var(--flag-size, 80px);
+    height: var(--flag-size, 80px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.65) 0%,
+        rgba(255, 255, 255, 0.25) 60%,
+        rgba(255, 255, 255, 0) 100%
+    );
+
+    perspective: 800px;
+
+    animation: network-flag-float
+               4.5s ease-in-out infinite;
+
+    animation-delay: var(--flag-delay, 0s);
+}
+
+/* Flag Flip Animation */
+
+.network-flag-inner {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: rotateY(0deg);
+    transition: transform 0.35s ease-in-out;
+}
+
+.network-flag-inner.is-flipping {
+    transform: rotateY(90deg);
+}
+
+/* Flag Image */
+
+.network-flag-image {
+    display: block;
+    width: 42%;
+    height: 34%;
+    object-fit: contain;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Floating Animation */
+
+@keyframes network-flag-float {
+
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-12px) scale(1.09);
+    }
+
+}
+
+/* Flag Positions */
+
+.network-flag--one {
+    --flag-size: 80px;
+    top: 20%;
+    left: 26%;
+}
+
+.network-flag--two {
+    --flag-size: 100px;
+    top: 9%;
+    left: 39.5%;
+}
+
+.network-flag--three {
+    --flag-size: 58px;
+    top: 21%;
+    left: 59.2%;
+}
+
+.network-flag--four {
+    --flag-size: 100px;
+    top: 27%;
+    left: 77.2%;
+}
+
+.network-flag--five {
+    --flag-size: 100px;
+    top: 55%;
+    left: 19.5%;
+}
+
+.network-flag--six {
+    --flag-size: 76px;
+    top: 73%;
+    left: 33.5%;
+}
+
+.network-flag--seven {
+    --flag-size: 52px;
+    top: 68%;
+    left: 48.3%;
+}
+
+.network-flag--eight {
+    --flag-size: 85px;
+    top: 73%;
+    left: 59%;
+}
+
+.network-flag--nine {
+    --flag-size: 65px;
+    top: 69%;
+    left: 73.5%;
+}
+
+/* Center Speech Bubble */
+
+.network-typewriter {
+    position: absolute;
+    top: 50%;
+    left: 51%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: max-content;
+    max-width: 90%;
+    min-height: 95px;
+    padding: 20px 30px;
+
+    background: #0039ff;
+    color: #ffffff;
+    border-radius: 20px;
+
+    font-family: "Lato", sans-serif;
+    font-size: clamp(25px, 2.3vw, 44px);
+    font-weight: 900;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* Speech Bubble Triangle */
+
+.network-typewriter::after {
+    content: "";
+    position: absolute;
+    bottom: -22px;
+    left: 30px;
+
+    width: 0;
+    height: 0;
+
+    border-top: 24px solid #0039ff;
+    border-right: 38px solid transparent;
+}
+
+/* Permanent Text */
+
+.network-fixed-text {
+    flex-shrink: 0;
+}
+
+/* Changing Text */
+
+.network-changing-text {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Typewriter Cursor */
+
+.network-cursor {
+    color: #ffffff;
+    margin-left: 3px;
+    font-weight: 400;
+    animation: network-cursor-blink 0.8s infinite;
+}
+
+@keyframes network-cursor-blink {
+
+    0%, 49% {
+        opacity: 1;
+    }
+
+    50%, 100% {
+        opacity: 0;
+    }
+
+}
+
+/* Laptop Responsive */
+
+@media (max-width: 1200px) {
+
+    .network-creators {
+        min-height: 680px;
+        padding: 45px 0 25px;
+    }
+
+    .network-container {
+        width: 88%;
+    }
+
+    .network-visual {
+        height: 490px;
+    }
+
+    .network-heading h2 {
+        font-size: 34px;
+    }
+
+    .network-heading-content p {
+        font-size: 19px;
+    }
+
+    .network-earth-wrapper {
+        width: 320px;
+        height: 320px;
+    }
+
+    .earth-left {
+        left: -165px;
+    }
+
+    .earth-right {
+        right: -185px;
+    }
+
+    .network-typewriter {
+        min-height: 80px;
+        font-size: 32px;
+    }
+
+}
+
+/* Tablet Responsive */
+
+@media (max-width: 992px) {
+
+    .network-container {
+        width: 90%;
+    }
+
+    .network-heading {
+        gap: 25px;
+    }
+
+    .network-heading h2 {
+        font-size: 30px;
+    }
+
+    .network-heading-content p {
+        font-size: 17px;
+    }
+
+    .network-earth-wrapper {
+        width: 280px;
+        height: 280px;
+    }
+
+    .earth-left {
+        left: -160px;
+    }
+
+    .earth-right {
+        right: -160px;
+    }
+
+    .network-typewriter {
+        font-size: 28px;
+        min-height: 75px;
+    }
+
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 760px) {
+
+    .network-creators {
+        min-height: 700px;
+        padding: 45px 0 20px;
+    }
+
+    .network-container {
+        width: 90%;
+    }
+
+    .network-heading {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .network-heading h2 {
+        font-size: 34px;
+        line-height: 1.15;
+    }
+
+    .network-heading-content p {
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+
+    .network-interest-btn {
+        padding: 14px 20px;
+        font-size: 13px;
+    }
+
+    .network-visual {
+        height: 430px;
+        margin-top: 10px;
+    }
+
+    /* Mobile Earth */
+
+    .network-earth-wrapper {
+        width: 220px;
+        height: 220px;
+    }
+
+    .earth-left {
+        top: 40%;
+        left: -165px;
+    }
+
+    .earth-right {
+        top: 65%;
+        right: -165px;
+    }
+
+    /* Mobile Typewriter */
+
+    .network-typewriter {
+        top: 48%;
+        left: 50%;
+
+        width: max-content;
+        max-width: 88%;
+        min-height: 65px;
+
+        padding: 15px 18px;
+
+        flex-wrap: wrap;
+        gap: 5px;
+
+        font-size: clamp(17px, 4.5vw, 25px);
+        white-space: normal;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .network-fixed-text {
+        flex-shrink: 1;
+    }
+
+    .network-typewriter::after {
+        bottom: -15px;
+        left: 20px;
+        border-top-width: 17px;
+        border-right-width: 25px;
+    }
+
+    /* Mobile Flags */
+
+    .network-flag--one {
+        --flag-size: 58px;
+        top: 16%;
+        left: 9%;
+    }
+
+    .network-flag--two {
+        --flag-size: 72px;
+        top: 8%;
+        left: 38%;
+    }
+
+    .network-flag--three {
+        --flag-size: 45px;
+        top: 18%;
+        left: 65%;
+    }
+
+    .network-flag--four {
+        --flag-size: 58px;
+        top: 29%;
+        left: 81%;
+    }
+
+    .network-flag--five {
+        --flag-size: 65px;
+        top: 57%;
+        left: 5%;
+    }
+
+    .network-flag--six {
+        --flag-size: 60px;
+        top: 76%;
+        left: 22%;
+    }
+
+    .network-flag--seven {
+        --flag-size: 45px;
+        top: 65%;
+        left: 43%;
+    }
+
+    .network-flag--eight {
+        --flag-size: 65px;
+        top: 78%;
+        left: 57%;
+    }
+
+    .network-flag--nine {
+        --flag-size: 50px;
+        top: 62%;
+        left: 81%;
+    }
+
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .network-flag,
+    .network-cursor {
+        animation: none !important;
+    }
+
+    .network-flag-inner,
+    .network-interest-btn {
+        transition: none !important;
+    }
+
+}

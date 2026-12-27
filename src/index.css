@@ -1,0 +1,24 @@
+﻿@import url('/font/stylesheet.css');
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800;900&display=swap');
+
+
+body {
+  font-family: 'Lato', sans-serif;
+}
+
+ h2, h3, h4, h5, h6,
+p, span, a, button,
+input, textarea, select,
+label, li, div, strong,
+small, b, i {
+  font-family: 'Lato', sans-serif !important;
+}
+
+.container-fluid {
+    max-width: 1420px;
+    margin: 0 auto;
+}
+h1, h1 span {
+  font-family: 'Transforma Script', sans-serif !important;
+}
+

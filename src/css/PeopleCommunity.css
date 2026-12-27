@@ -1,0 +1,95 @@
+.community-culture {
+    width: 100%;
+    overflow: hidden;
+    padding: 0px 0 100px;
+    background: #beebfd;
+    color: #173044;
+    font-family: "Lato", sans-serif;
+}
+.community-culture__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 48px;
+    max-width: 1420px;
+    margin: 0 auto;
+    padding: 0 24px 34px;
+}
+.community-culture__intro h2 {
+  margin: 0;
+  color: #073dff;
+  font-size: clamp(38px, 2.55vw, 48px);
+  font-weight: 800;
+  letter-spacing: -.7px;
+  line-height: 1.12;
+}
+
+.community-culture__intro p {
+  max-width: 740px;
+  margin: 2px 0 0;
+  font-size: clamp(18px, 1.38vw, 26px);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.community-culture__window {
+  width: 100%;
+  overflow: hidden;
+}
+
+.community-culture__track {
+  display: flex;
+  width: max-content;
+  animation: community-culture-scroll 58s linear infinite;
+  will-change: transform;
+}
+
+.community-culture__set {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 20px;
+  padding-right: 20px;
+}
+
+.community-culture__column {
+  display: flex;
+  flex: 0 0 200px;
+  flex-direction: column;
+  gap: 20px;
+  width: 200px;
+}
+
+.community-culture__image,
+.community-culture__video {
+  display: block;
+  flex: 0 0 auto;
+  width: 200px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.community-culture__image { height: 250px; }
+.community-culture__video { height: 350px; background: #9acdde; }
+
+@keyframes community-culture-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 900px) {
+  .community-culture { padding-top: 28px; }
+  .community-culture__intro { gap: 24px; padding-bottom: 28px; }
+  .community-culture__intro h2 { font-size: clamp(34px, 5vw, 44px); }
+  .community-culture__intro p { font-size: clamp(17px, 2.5vw, 22px); line-height: 1.5; }
+}
+
+@media (max-width: 600px) {
+  .community-culture { padding: 30px 0 38px; }
+  .community-culture__intro { grid-template-columns: 1fr; gap: 14px; padding: 0 22px 24px; }
+  .community-culture__intro h2 { font-size: 36px; }
+  .community-culture__intro p { max-width: 100%; font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community-culture__track { animation: none; }
+}

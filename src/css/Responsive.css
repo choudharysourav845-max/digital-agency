@@ -1,0 +1,115 @@
+/* Shared safeguards for narrow viewports across every route. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  margin: 0;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+[class*="__inner"],
+[class*="__content"],
+[class*="__copy"] {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .network-heading {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .contact-vision__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 38px;
+  }
+
+  .contact-vision__left h2 {
+    font-size: clamp(34px, 4.8vw, 44px);
+  }
+
+  .contact-vision__portrait {
+    width: min(250px, 88%);
+    height: 320px;
+    margin-left: auto;
+  }
+
+  .contact-info__intro-inner {
+    gap: 24px;
+  }
+
+  .contact-info__intro p {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    font-size: 16px;
+  }
+
+  .contact-vision__inner {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .contact-vision__portrait {
+    width: min(280px, 78%);
+    height: 330px;
+    margin: 0 auto;
+  }
+
+  .contact-info__intro-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .contact-info__intro p br {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-info__image-wrap {
+    min-height: 320px;
+  }
+
+  .contact-info__image {
+    min-height: 320px;
+  }
+
+  .contact-directions__actions {
+    align-items: stretch;
+    flex-direction: column;
+    width: min(100%, 260px);
+  }
+
+  .contact-directions__actions a {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

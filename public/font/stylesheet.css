@@ -1,0 +1,12 @@
+@font-face {
+    font-family: 'Transforma Script';
+    src: url('TransformaScript-Medium.woff2') format('woff2'),
+        url('TransformaScript-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+body h1 {
+    font-family: 'Transforma Script' !important;
+}

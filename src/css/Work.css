@@ -1,0 +1,607 @@
+.work-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    width: 100%;
+    min-height: 547px;
+    height: 570px;
+    overflow: hidden;
+    place-items: center;
+    background: #09216b;
+    color: #ceff00;
+}
+
+.work-hero__video,
+.work-hero__overlay {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.work-hero__video { display: block; object-fit: cover; object-position: center; }
+
+.work-hero__overlay {
+    z-index: -1;
+    background: linear-gradient(105deg, rgba(0, 15, 76, .58), rgba(0, 30, 140, .38) 52%, rgba(4, 10, 57, .62));
+}
+
+.work-hero__title {
+    position: relative;
+    z-index: 1;
+    width: min(92%, 900px);
+    margin: 0;
+    color: #ceff00;
+    font-family: "Lato", sans-serif;
+    font-size: 68px;
+    font-weight: 5000;
+    letter-spacing: -.045em;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.work-hero__title em {
+    font-family: "Transforma Script", "Lato", sans-serif;
+    font-size: 1.08em;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: -.04em;
+}
+
+.work-hero__wave {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 26px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.work-hero__wave-track {
+    display: flex;
+    width: max-content;
+    height: 26px;
+    animation: work-hero-wave-scroll 7s linear infinite;
+    will-change: transform;
+}
+
+.work-hero__wave-track img {
+    display: block;
+    width: 426px;
+    min-width: 426px;
+    height: 26px;
+    max-width: none;
+    flex: 0 0 426px;
+    object-fit: fill;
+}
+
+@keyframes work-hero-wave-scroll {
+    to { transform: translateX(-426px); }
+}
+
+@media (max-width: 700px) {
+    .work-hero { min-height: 520px; height: 88svh; }
+    .work-hero__title { font-size: clamp(48px, 11vw, 76px); }
+    .work-hero__wave,
+    .work-hero__wave-track { height: 22px; }
+    .work-hero__wave-track img { height: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .work-hero__wave-track { animation: none; }
+}
+
+
+
+
+
+
+
+/* ==============================
+   WORK PROJECTS SECTION
+================================= */
+.work-projects {
+    --work-blue: #0039ff;
+    --work-green: #c6ff00;
+    --work-background: #fff1e5;
+    position: relative;
+    width: 100%;
+    max-width: none;
+    padding: 100px 0;
+    margin-top: 0;
+    background: var(--work-background);
+    font-family: "Lato", sans-serif;
+    color: #151010;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.work-projects * {
+    box-sizing: border-box;
+}
+
+/* ==============================
+   CONTAINER FLUID
+================================= */
+
+
+/* ==============================
+   FILTER BUTTONS
+================================= */
+
+.work-projects__filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.work-projects__filter {
+    padding: 11px 16px;
+    border: 1px solid #ded7cd;
+    border-radius: 11px;
+    background: transparent;
+    color: #151010;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Filter Hover and Active */
+
+.work-projects__filter:hover,
+.work-projects__filter.is-active {
+    background: var(--work-blue);
+    border-color: var(--work-blue);
+    color: #ffffff;
+}
+
+/* ==============================
+   PROJECT GRID
+================================= */
+
+.work-projects__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 40px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Project Card */
+
+.work-project {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    animation: workFadeIn 0.6s ease both;
+}
+
+/* ==============================
+   PROJECT IMAGE
+================================= */
+
+.work-project__image-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.525 / 1;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e7ded4;
+    text-decoration: none;
+    isolation: isolate;
+    cursor: pointer;
+}
+
+.work-project__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.8s cubic-bezier(
+        0.22, 1, 0.36, 1
+    );
+}
+
+/* ==============================
+   IMAGE HOVER OVERLAY
+================================= */
+
+.work-project__image-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+/* Image Zoom */
+
+.work-project:hover .work-project__image {
+    transform: scale(1.055);
+}
+
+/* Overlay Hover */
+
+.work-project:hover .work-project__image-link::after {
+    opacity: 1;
+}
+
+/* ==============================
+   ARROW ICON BUTTON
+================================= */
+
+.work-project__arrow {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+
+    background: var(--work-green);
+    color: #151010;
+
+    z-index: 3;
+
+    transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+/* Font Awesome Arrow Icon */
+
+.work-project__arrow svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.4s ease;
+}
+
+/* Arrow Button Hover */
+
+.work-project:hover .work-project__arrow {
+    transform: scale(1.12);
+    background: var(--work-blue);
+    color: #ffffff;
+}
+
+/* Arrow Icon Rotation */
+
+.work-project:hover .work-project__arrow svg {
+    transform: rotate(-45deg);
+}
+
+/* ==============================
+   PROJECT CAPTION
+================================= */
+
+.work-project__caption {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    padding: 28px 10px 0;
+}
+
+/* Client Badge */
+
+.work-project__client {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    padding: 5px 12px;
+    border-radius: 5px;
+    background: #bde9fa;
+    color: #151010;
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+/* Project Heading */
+
+.work-project__caption h2 {
+    margin: 0;
+    padding: 0;
+    font-size: clamp(18px, 1.4vw, 24px);
+    font-weight: 800;
+    line-height: 1.3;
+    color: #151010;
+    overflow-wrap: anywhere;
+    transition: color 0.3s ease;
+}
+
+/* Caption Hover */
+
+.work-project:hover .work-project__caption h2 {
+    color: var(--work-blue);
+}
+
+.work-project:hover .work-project__client {
+    background: var(--work-blue);
+    color: #ffffff;
+}
+
+/* ==============================
+   SHOW MORE BUTTON
+================================= */
+
+.work-projects__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+
+    width: fit-content;
+    min-width: 200px;
+    margin: 55px auto 0;
+    padding: 15px 24px;
+
+    border: 1px solid #151010;
+    border-radius: 50px;
+    background: transparent;
+    color: #151010;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Show More Icon */
+
+.work-projects__more span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.work-projects__more svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.4s ease;
+}
+
+/* Show More Hover */
+
+.work-projects__more:hover {
+    background: var(--work-blue);
+    border-color: var(--work-blue);
+    color: #ffffff;
+}
+
+.work-projects__more:hover svg {
+    transform: rotate(180deg);
+}
+
+/* ==============================
+   KEYBOARD FOCUS
+================================= */
+
+.work-projects button:focus-visible,
+.work-project__image-link:focus-visible {
+    outline: 3px solid var(--work-blue);
+    outline-offset: 4px;
+}
+
+/* ==============================
+   FADE IN ANIMATION
+================================= */
+
+@keyframes workFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.work-project:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.work-project:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.work-project:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+.work-project:nth-child(5) {
+    animation-delay: 0.32s;
+}
+
+.work-project:nth-child(6) {
+    animation-delay: 0.40s;
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 1024px) {
+
+    .work-projects {
+        padding: 70px 0;
+    }
+
+    .work-projects > .container-fluid {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .work-projects__filters {
+        gap: 8px;
+        margin-bottom: 30px;
+    }
+
+    .work-projects__filter {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+
+    .work-projects__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 16px;
+        row-gap: 30px;
+    }
+
+    .work-project__image-link {
+        border-radius: 16px;
+    }
+
+    .work-project__caption {
+        gap: 10px;
+        padding: 18px 5px 0;
+    }
+
+    .work-project__caption h2 {
+        font-size: 19px;
+    }
+
+    .work-project__arrow {
+        width: 48px;
+        height: 48px;
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .work-project__arrow svg {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+    .work-projects {
+        padding: 50px 0;
+    }
+
+    .work-projects > .container-fluid {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .work-projects__filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin-bottom: 25px;
+        padding: 5px 0;
+    }
+
+    .work-projects__filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .work-projects__filter {
+        flex-shrink: 0;
+        font-size: 13px;
+    }
+
+    .work-projects__grid {
+        grid-template-columns: 1fr;
+        row-gap: 28px;
+    }
+
+    .work-project__image-link {
+        border-radius: 14px;
+    }
+
+    .work-project__caption {
+        gap: 10px;
+        padding: 15px 4px 0;
+    }
+
+    .work-project__caption h2 {
+        font-size: 18px;
+    }
+
+    .work-project__client {
+        font-size: 11px;
+        padding: 5px 9px;
+    }
+
+    .work-project__arrow {
+        width: 44px;
+        height: 44px;
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .work-project__arrow svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .work-projects__more {
+        margin-top: 35px;
+    }
+}
+
+/* ==============================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .work-projects *,
+    .work-projects *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
