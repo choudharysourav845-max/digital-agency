@@ -146,16 +146,16 @@ function Header() {
                         </li>
 
                         <li className="nav-item">
-                          <a className="nav-link" href="/blog">Blog</a>
+                          <Link className="nav-link" to="/blog">Blog</Link>
                         </li>
 
                         <li className="nav-item career-item">
-                          <a className="nav-link" href="/career">Career</a>
+                          <Link className="nav-link" to="/career">Career</Link>
                           <span className="career-badge">2</span>
                         </li>
 
                         <li className="nav-item">
-                          <a className="nav-link" href="/contact">Contact</a>
+                          <Link className="nav-link" to="/contact">Contact</Link>
                         </li>
                       </ul>
 
@@ -168,7 +168,7 @@ function Header() {
                           </select>
                         </div>
 
-                        <a href="/trend" className="trend-button">
+                        <Link to="/trend" className="trend-button">
                           <span>Trend Me Back</span>
 
                           <svg
@@ -179,7 +179,7 @@ function Header() {
                             <circle cx="12" cy="12" r="9" />
                             <path d="M12 7V12L15 14" />
                           </svg>
-                        </a>
+                        </Link>
                       </div>
 
                       <div className="header-socials" aria-label="Social media">
