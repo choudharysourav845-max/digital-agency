@@ -1,13 +1,14 @@
 ﻿import React from "react";
 import { FaArrowRight } from "react-icons/fa6";
 import wavesUrl from "../../assets/waves.svg";
+import heroVideo from "../../assets/HeroVideo.mp4";
 import "../../css/Home.css";
 
 function BannerSectio() {
   return (
     <section className="hero-section">
       <video className="hero-video" autoPlay muted loop playsInline aria-hidden="true">
-        <source src="/src/assets/HeroVideo.mp4" type="video/mp4" />
+        <source src={heroVideo} type="video/mp4" />
       </video>
       <div className="hero-overlay" />
 
