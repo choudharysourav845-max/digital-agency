@@ -8,6 +8,7 @@ import {
   FaUserCheck,
   FaUsers,
 } from "react-icons/fa6";
+import { Link } from "react-router-dom";
 import shakaImage from "../../assets/shaka.png";
 import "../../css/Services.css";
 
@@ -38,9 +39,9 @@ export default function Superpower() {
               {count && <span className="superpower-card__count">{count}</span>}
             </article>
           ))}
-          <a className="superpower-section__cta" href="#service-strategy">
+          <Link className="superpower-section__cta" to="/contact">
             I’m Interested <FaArrowRight aria-hidden="true" />
-          </a>
+          </Link>
         </div>
 
       </div>

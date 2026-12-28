@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState, useRef } from "react";
+import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa6";
 import "../../css/NetworkCreator.css";
 
@@ -347,13 +348,13 @@ function NetworkCreator() {
                             wherever they are.
                         </p>
 
-                        <a
-                            href="#services"
+                        <Link
+                            to="/contact"
                             className="network-interest-btn"
                         >
                             I’m Interested
                             <FaArrowRight />
-                        </a>
+                        </Link>
 
                     </div>
 

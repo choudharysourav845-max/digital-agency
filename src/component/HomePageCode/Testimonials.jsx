@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa6";
 import "../../css/Testimonials.css";
 import alexandraPhoto from "../../assets/Alexandra-Schild-.png";
@@ -116,7 +117,7 @@ function Testimonials() {
           </div>
         </div>
         <div className="testimonials-controls">
-          <a className="testimonials-cta" href="#services">I’m Interested <FaArrowRight aria-hidden="true" /></a>
+          <Link className="testimonials-cta" to="/contact">I’m Interested <FaArrowRight aria-hidden="true" /></Link>
           <div className="testimonials-progress" role="progressbar" aria-label="Testimonial position" aria-valuemin={1} aria-valuemax={testimonials.length} aria-valuenow={activeIndex + 1}>
             <span style={{ width: `${100 / testimonials.length}%`, transform: `translateX(${activeIndex * 100}%)` }} />
           </div>

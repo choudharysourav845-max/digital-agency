@@ -184,7 +184,7 @@ ul.navbar-nav.ms-auto {
     outline: 0;
     background-color: transparent;
     color: #fff;
-    cursor: pointer;
+    cursor: inherit;
     padding: 8px 20px 8px 30px;
     font-family: "Lato", sans-serif;
     font-size: 16px;
@@ -284,8 +284,8 @@ opacity: 0.1;
 
 .Header-main.scrolled {
   padding: 13px 0;
-  background: #fff7ed;
-  box-shadow: 0 5px 22px rgba(21, 16, 16, 0.08);
+  background: #eef2ff;
+  box-shadow: 0 5px 22px rgba(0, 57, 255, 0.12);
 }
 
 .Header-main.scrolled .logo-header a {
